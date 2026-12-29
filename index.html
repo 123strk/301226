@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toples penyemangat</title>
+<meta name="claude:search" content="Toples kaca romantis berisi 60 bintang origami yang isinya berganti tiap hari. Buka tutup gabusnya, lalu klik bintang satu per satu untuk membaca penyemangat, harapan, dan alasan cinta. Hadiah digital bernuansa lampu hangat.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1710;--glow:#8a5326;--text:#ffe9cc;--paper:#f6dfb6;--ink:#4a2a18;--cork:#b98552;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 50%,var(--glow),var(--bg) 70%) var(--bg);color:var(--text);font-family:Nunito,sans-serif;text-align:center;padding:24px 12px}
+h1,.note p,.tag{font-family:Caveat,cursive;font-weight:600}
+h1{font-size:2.6rem}
+#hint{min-height:1.5em;font-size:.95rem}
+.jar{position:relative;width:min(270px,88%);height:430px;margin:12px auto}
+.cork{position:absolute;z-index:3;top:24px;left:25%;width:50%;height:56px;border:0;border-radius:10px 10px 6px 6px;background:radial-gradient(#8d5d34 1px,transparent 2px) 0 0/11px 9px,var(--cork);cursor:pointer;transition:transform .7s}
+.open .cork{transform:translate(58%,-30px) rotate(24deg)}
+.neck{position:absolute;top:74px;left:21%;width:58%;height:34px;border:3px solid #fff6;border-radius:9px;background:#fff1}
+.neck:after{content:"";position:absolute;left:-4px;right:-4px;top:12px;height:6px;background:#c99a62;border-radius:3px}
+.glass{position:absolute;top:106px;bottom:0;left:0;right:0;border:3px solid #fff6;border-radius:56px 56px 40px 40px;background:linear-gradient(90deg,#fff3,#fff0 20% 80%,#fff2);box-shadow:0 0 60px #ffb45a66,inset 0 0 50px #ffc46e88}
+.star{position:absolute;width:14.8%;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;transition:transform .2s,opacity .4s}
+.star:before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(50% 2%,66% 30%,98% 38%,78% 64%,80% 96%,50% 85%,20% 96%,22% 64%,2% 38%,34% 30%);filter:brightness(1.05)}
+.star:after{content:"";position:absolute;inset:32%;background:#fff8;border-radius:50%;filter:blur(3px)}
+.open .star:hover{transform:scale(1.3);z-index:2}
+.star.read{opacity:.35}
+.star:focus-visible{outline:2px solid #fff;border-radius:50%}
+.tag{position:absolute;z-index:2;top:92px;right:-4px;background:var(--paper);color:var(--ink);padding:14px 12px 8px;font-size:1.35rem;line-height:1;transform:rotate(9deg);border-radius:4px;pointer-events:none}
+button.act{font:700 .95rem Nunito,sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:99px;padding:11px 22px;margin:4px;cursor:pointer}
+#veil{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#170b06cc;padding:20px}
+#veil.show{display:grid}
+.note{width:min(340px,100%);background:var(--paper);color:var(--ink);padding:28px 22px 18px;border-radius:6px;animation:unfold .45s ease-out}
+.note p{font-size:2rem;line-height:1.15;margin:12px 0 18px}
+.note button.act{background:var(--ink);color:var(--paper)}
+@keyframes unfold{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Toples penyemangat untukmu</h1>
+<p id="hint"></p>
+<main class="jar" id="jar">
+  <button class="cork" id="cork" aria-label="Buka atau tutup toples"></button>
+  <div class="neck"></div>
+  <div class="glass" id="glass"></div>
+  <div class="tag">Happy<br>Mensive ♥</div>
+</main>
+<button class="act" id="toggle"></button>
+<button class="act" id="reset">Lipat ulang semua</button>
+<div id="veil" role="dialog" aria-modal="true">
+  <div class="note"><small id="num"></small><p id="wish"></p><button class="act" id="close">Simpan lagi</button></div>
+</div>
+<script>
+const harapan=`Semoga senyummu selalu punya alasan untuk muncul.
+Semoga kita bisa menua bersama sambil tetap saling bercanda.
+Semoga harimu selembut caramu memperlakukan orang lain.
+Semoga semua lelahmu dibalas dengan hal-hal baik.
+Aku ingin jadi tempat pulang yang paling nyaman buatmu.
+Semoga mimpimu satu per satu jadi nyata.
+Semoga kamu selalu sehat, hari ini dan seterusnya.
+Semoga kita punya banyak pagi yang tenang berdua.
+Semoga kamu tidak pernah merasa sendirian.
+Aku berharap bisa terus mendengar ceritamu, sepanjang apa pun.
+Semoga tidurmu nyenyak dan mimpimu indah.
+Semoga rezekimu lancar dan hatimu tetap lapang.
+Semoga kita bisa jalan-jalan ke tempat impianmu.
+Semoga kamu selalu bangga pada dirimu sendiri.
+Kalau dunia terasa berat, semoga kamu ingat ada aku.
+Semoga kita selalu memilih bicara daripada diam-diaman.
+Semoga tawamu makin sering terdengar.
+Semoga hal yang kamu tunggu segera datang.
+Semoga kamu selalu dikelilingi orang yang tulus.
+Aku ingin merayakan setiap pencapaian kecilmu.
+Semoga kita punya rumah yang hangat suatu hari nanti.
+Semoga hujan selalu membawakanmu rasa tenang.
+Semoga kamu selalu berani mencoba hal baru.
+Semoga setiap cemasmu pelan-pelan hilang.
+Semoga kita tidak pernah bosan berkata terima kasih.
+Aku berharap kamu tahu betapa berartinya dirimu.
+Semoga kopi atau tehmu selalu pas rasanya.
+Semoga jalanmu dimudahkan, ke mana pun kamu melangkah.
+Semoga kita bisa masak bersama, walau hasilnya gosong.
+Semoga kamu selalu punya waktu untuk istirahat.
+Semoga cinta kita tumbuh pelan tapi kuat.
+Aku ingin menggenggam tanganmu di hari baik maupun buruk.
+Semoga kamu menemukan kebahagiaan di hal-hal sederhana.
+Semoga setiap ulang tahunmu lebih indah dari sebelumnya.
+Semoga kita selalu jadi satu tim.
+Semoga hatimu selalu dijaga dari hal yang menyakitkan.
+Semoga kamu tetap jadi dirimu yang apa adanya.
+Aku berharap bisa jadi alasanmu tersenyum hari ini.
+Semoga kita punya album penuh foto konyol.
+Semoga pekerjaan dan belajarmu berjalan lancar.
+Semoga kamu selalu merasa cukup dan dicintai.
+Semoga kita bisa melihat matahari terbenam bareng.
+Semoga sabar kita selalu lebih panjang dari marah kita.
+Semoga doa baikmu dikabulkan.
+Aku ingin terus mengenalmu, bahkan setelah bertahun-tahun.
+Semoga setiap jarak di antara kita terasa dekat.
+Semoga kamu tidak lupa makan. Serius.
+Semoga keluargamu selalu sehat dan bahagia.
+Semoga lagu favoritmu muncul saat kamu butuh.
+Semoga kita selalu punya hal untuk ditertawakan.
+Semoga kamu kuat, tapi boleh juga manja ke aku.
+Semoga tahun depan jadi tahun terbaikmu.
+Aku berharap kita saling menjaga, bukan saling menguji.
+Semoga langkahmu selalu pulang dengan selamat.
+Semoga kamu selalu melihat dirimu seindah aku melihatmu.
+Semoga kisah kita masih panjang sekali.
+Semoga aku bisa membuatmu merasa aman.
+Semoga kita tetap saling memilih, setiap hari.
+Terima kasih sudah hadir. Semoga kamu selalu bahagia.
+Harapan terakhirku: tetap di sini, bersamaku. Aku sayang kamu.`.split('\n'),
+semangat=`Kamu sudah sejauh ini, hebat lho.
+Pelan-pelan saja, yang penting tetap jalan.
+Hari yang berat tidak berarti hidupmu berat selamanya.
+Tarik napas dulu. Kamu pasti bisa.
+Nggak apa-apa capek, istirahat bukan berarti kalah.
+Aku percaya sama kamu, bahkan saat kamu ragu.
+Satu langkah kecil hari ini juga kemajuan.
+Kamu tidak harus sempurna untuk jadi hebat.
+Kalau gagal, kita coba lagi bareng.
+Usahamu kelihatan, kok. Aku lihat.
+Hari ini cukup lakukan yang kamu bisa.
+Kamu lebih kuat daripada rasa takutmu.
+Jangan keras-keras sama diri sendiri, ya.
+Semangat! Nanti ceritain ke aku.
+Boleh nangis, habis itu kita senyum lagi.
+Yang sulit hari ini akan jadi cerita nanti.
+Prosesmu tidak perlu sama dengan orang lain.
+Minum air dulu, baru lanjut berjuang.
+Kamu sudah melewati banyak hal. Ini juga bisa.
+Aku ada di barisan pendukungmu, paling depan.`.split('\n'),
+alasan=`Karena kamu bikin hal biasa terasa spesial.
+Karena caramu tertawa selalu menular.
+Karena kamu mau mendengarkan aku.
+Karena bersamamu aku bisa jadi diri sendiri.
+Karena kamu perhatian sampai ke hal kecil.
+Karena suaramu bisa menenangkanku.
+Karena kamu tetap tinggal saat aku menyebalkan.
+Karena senyummu memperbaiki hariku.
+Karena kamu punya hati yang baik.
+Karena ngobrol denganmu nggak pernah cukup.
+Karena kamu membuatku ingin jadi lebih baik.
+Karena kamu lucu, apalagi saat tidak berusaha.
+Karena kamu gigih mengejar apa yang kamu mau.
+Karena diam berdua pun terasa nyaman.
+Karena kamu menerima kurangku.
+Karena kamu selalu berusaha mengerti.
+Karena kamu rumah yang aku cari.
+Karena wajah ngambekmu tetap menggemaskan.
+Karena kamu adalah kamu, itu sudah cukup.
+Karena setiap bulan bersamamu layak dirayakan.`.split('\n');
+const d=new Date(),today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),dayNo=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+let seed=dayNo;
+const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=(a,t)=>mix([...a]).slice(0,20).map(w=>[t,w]);
+const wishes=mix([...take(harapan,'Harapanku'),...take(semangat,'Penyemangat').slice(0,15),...['Semangat pklnya sayang','Makasih ya udah lewatin hari ini','Good joob bebe','Keren banget my chef','Lopyuuu chef'].map(w=>['Dari aku',w]),...take(alasan,'Why I love you')]);
+const $=id=>document.getElementById(id),colors=['#ffc2c7','#ffe08a','#bfe3c8','#b9d4f5','#dcc6f2','#ffc9a0','#fff1d6'];
+let read=new Set();
+try{const v=JSON.parse(localStorage.getItem('daily'));if(v&&v.day===today)read=new Set(v.read)}catch(e){}
+const save=()=>{try{localStorage.setItem('daily',JSON.stringify({day:today,read:[...read]}))}catch(e){}};
+const stars=wishes.map((w,i)=>{
+  const b=document.createElement('button'),row=Math.floor(i/8),col=i%8;
+  b.className='star';
+  b.setAttribute('aria-label','Bintang '+(i+1));
+  b.style.cssText=`left:${1+col*11.5+(row%2)*2.5}%;bottom:${2+row*10.4+(i*7%5)*.6}%;--c:${colors[(i*3+row)%7]};rotate:${i*47%72-36}deg`;
+  b.onclick=()=>{
+    if(!open){setOpen(true);return}
+    read.add(i);save();render();
+    $('num').textContent=w[0];
+    $('wish').textContent=w[1];
+    $('veil').classList.add('show');$('close').focus();
+    last=b;
+  };
+  $('glass').append(b);return b;
+});
+let open=false,last;
+function render(){
+  $('jar').classList.toggle('open',open);
+  $('toggle').textContent=open?'Tutup toples':'Buka toples';
+  stars.forEach((s,i)=>s.classList.toggle('read',read.has(i)));
+  $('hint').textContent=!open?'Buka tutupnya dulu, ya.':read.size<wishes.length?`Ambil satu bintang. ${read.size} dari ${wishes.length} sudah dibaca.`:'Semua sudah dibaca. Besok ada isi baru ♥';
+}
+const setOpen=v=>{open=v;render()};
+$('cork').onclick=$('toggle').onclick=()=>setOpen(!open);
+$('reset').onclick=()=>{read.clear();save();render()};
+const shut=()=>{$('veil').classList.remove('show');last&&last.focus()};
+$('close').onclick=shut;
+$('veil').onclick=e=>{e.target===$('veil')&&shut()};
+addEventListener('keydown',e=>{e.key==='Escape'&&shut()});
+render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==d.toDateString())location.reload()});
+</script>
+</body>
+</html>
